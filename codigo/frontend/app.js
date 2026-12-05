@@ -15,6 +15,8 @@ const $ = (id) => document.getElementById(id);
 let S = null;
 let API_OK = false;
 const API_BASE = () => {
+  const fija = (window.PICTO_API || "").trim().replace(/\/$/, "");
+  if (fija) return `${fija}/api`;
   if (location.protocol.startsWith("http") && location.hostname) {
     return `${location.origin}/api`;
   }

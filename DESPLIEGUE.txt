@@ -1,0 +1,31 @@
+Picto21 en Vercel (pagina) + Render (API)
+El juego local no cambia: sigue siendo uvicorn dentro de codigo/.
+
+1. Sube este repo a GitHub.
+
+2. Render
+   - New → Blueprint, o New → Web Service apuntando al repo.
+   - Si usas el blueprint, toma render.yaml: servicio picto21-api.
+   - Si lo creas a mano: Root Directory = codigo,
+     Build = pip install -r requirements.txt,
+     Start = uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+   - La URL queda https://picto21-api.onrender.com
+     (si Render le pone otro nombre, anotalo).
+   - Prueba https://TU-API.onrender.com/api/salud
+     Debe responder {"ok": true, ...}. La primera vez puede tardar.
+
+3. Vercel
+   - Importa el mismo repo.
+   - Root Directory: codigo/frontend
+   - Framework: Other. No hay build.
+   - vercel.json reenvia /api hacia https://picto21-api.onrender.com
+   - Si tu API no se llama asi, cambia esa URL en
+     codigo/frontend/vercel.json y vuelve a desplegar.
+
+4. Abre la URL de Vercel en Chrome. El dictado exige HTTPS,
+   y Vercel ya lo da. La primera ayuda puede tardar si Render esta dormido.
+
+Local
+   No hace falta llenar window.PICTO_API en api-config.js.
+   Solo llena esa variable si la pagina y el API estan en sitios distintos
+   y no usas el reenvio de Vercel.
